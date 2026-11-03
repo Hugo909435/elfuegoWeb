@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+:root {
+  /* Palette sobre Nature & Feu (sans effets néon ni fluo) */
+  --epic-dark-bg: #0E0E0E;
+  --epic-dark-gray: #1A1A1A;
+  --epic-medium-gray: #262626;
+  --epic-light-gray: #363636;
+
+  --epic-gold: #D4AF37;
+  --epic-gold-dark: #9A7B1C;
+  --epic-gold-light: #E5C158;
+
+  --epic-nature-green: #4E875F;
+  --epic-nature-dark: #386345;
+  --epic-nature-light: #6FA37F;
+
+  --epic-fire-orange: #B85D19;
+  --epic-fire-dark: #7A3B0E;
+  --epic-fire-light: #C87638;
+
+  --epic-common: #8C8C8C;
+  --epic-uncommon: #4E875F;
+  --epic-rare: #3B73A5;
+  --epic-epic: #7D4E8D;
+  --epic-legendary: #C87A1E;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  background-color: var(--epic-dark-bg);
+  color: #F3F4F6;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0E0E0E;
+}
+::-webkit-scrollbar-thumb {
+  background: #363636;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--epic-gold-dark);
+}
+
+/* Conteneurs et ombres sobres (sans halo néon) */
+.epic-container {
+  background: linear-gradient(135deg, #252525 0%, #181818 100%);
+  border: 2px solid var(--epic-gold);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.8);
+}
+
+.epic-title-shadow {
+  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.9);
+}
+
+.epic-gold-glow {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.75);
+}
+
+.epic-nature-glow {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.75);
+}
+
+.epic-fire-glow {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.75);
+}
+
+@keyframes twinkleGold {
+  0%, 100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.animate-twinkle {
+  animation: twinkleGold 4s ease-in-out infinite;
+}
+
+@keyframes crystalOrbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit {
+  animation: crystalOrbit 8s linear infinite;
+}
+
+.animate-orbit-fast {
+  animation: crystalOrbit 0.9s linear infinite;
+}
+
+@keyframes ritualPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.9);
+  }
+}
+
+.animate-ritual-pulse {
+  animation: ritualPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pawnBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-pawn-bounce {
+  animation: pawnBounce 1.5s ease-in-out infinite;
+}
