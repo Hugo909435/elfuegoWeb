@@ -643,10 +643,10 @@ export class GameEngine {
       notification:
         segment.collectedFragments.length > 0
           ? {
-              text: `${player.name} a collecté ${segment.collectedFragments
-                .map((id) => `${FRAGMENTS[id]?.emoji} ${FRAGMENTS[id]?.name}`)
-                .join(', ')} au passage !`,
-              icon: '💎',
+              text: `${player.name} a récupéré le ${segment.collectedFragments
+                .map((id) => FRAGMENTS[id]?.name)
+                .join(', ')}`,
+              icon: 'fragment',
               playerName: player.name,
               type: 'success',
               timestamp: Date.now(),
@@ -739,20 +739,14 @@ export class GameEngine {
       notification:
         segment.collectedFragments.length > pending.collectedFragments.length
           ? {
-              text: `${player.name} a collecté ${
-                FRAGMENTS[
-                  segment.collectedFragments[
-                    segment.collectedFragments.length - 1
-                  ]
-                ]?.emoji
-              } ${
+              text: `${player.name} a récupéré le ${
                 FRAGMENTS[
                   segment.collectedFragments[
                     segment.collectedFragments.length - 1
                   ]
                 ]?.name
-              } !`,
-              icon: '💎',
+              }`,
+              icon: 'fragment',
               playerName: player.name,
               type: 'success',
               timestamp: Date.now(),
@@ -808,8 +802,10 @@ export class GameEngine {
           owner.coins += stolen;
         }
         notification = {
-          text: `🥷🏿 Piège à pièce déclenché sur la case ${finalPosition} ! ${player.name} perd 1 🪙 au profit de ${trap.placedByPlayerName} !`,
-          icon: '🥷🏿',
+          text: stolen > 0
+            ? `${player.name} déclenche un piège et cède 1 pièce à ${trap.placedByPlayerName}`
+            : `${player.name} déclenche un piège à pièces`,
+          icon: 'coin',
           playerName: player.name,
           type: 'danger',
           timestamp: Date.now(),
@@ -817,8 +813,8 @@ export class GameEngine {
       } else if (trap.cardEffect === 'cursed_dice_trap') {
         player.cursedDice = true;
         notification = {
-          text: `👹 Piège Dé Maudit déclenché sur la case ${finalPosition} ! Le prochain dé de ${player.name} sera limité à 3 !`,
-          icon: '👹',
+          text: `${player.name} déclenche un piège et subit le dé maudit`,
+          icon: 'curse',
           playerName: player.name,
           type: 'danger',
           timestamp: Date.now(),
@@ -833,18 +829,16 @@ export class GameEngine {
         player.position = 0;
         player.lastDirectionPosition = null;
         notification = {
-          text: `❌ Fragments manquants (${missing} manquant${
-            missing > 1 ? 's' : ''
-          }) ! ${player.name} est renvoyé au Départ (case 0) !`,
-          icon: '🔄',
+          text: `${player.name} n'a pas les 4 fragments et retourne au départ`,
+          icon: 'portal',
           playerName: player.name,
           type: 'danger',
           timestamp: Date.now(),
         };
       } else {
         notification = {
-          text: `✅ ${player.name} possède les 4 Fragments Élémentaires ! La porte du Sanctuaire (case 26) est ouverte !`,
-          icon: '🎉',
+          text: `${player.name} ouvre la porte du Sanctuaire avec les 4 fragments`,
+          icon: 'gate',
           playerName: player.name,
           type: 'success',
           timestamp: Date.now(),
@@ -856,10 +850,8 @@ export class GameEngine {
         player.position = 0;
         player.lastDirectionPosition = null;
         notification = {
-          text: `❌ Fragments manquants (${missing} manquant${
-            missing > 1 ? 's' : ''
-          }) ! ${player.name} est renvoyé au Départ (case 0) !`,
-          icon: '🔄',
+          text: `${player.name} n'a pas les 4 fragments et retourne au départ`,
+          icon: 'portal',
           playerName: player.name,
           type: 'danger',
           timestamp: Date.now(),
@@ -870,8 +862,8 @@ export class GameEngine {
         winnerId = player.id;
         rankings = GameEngine.computeRankings(updatedPlayers);
         notification = {
-          text: `🏆 VICTOIRE ! ${player.name} entre dans le Sanctuaire des Toros enflammés avec les 4 Fragments !`,
-          icon: '🏆',
+          text: `Victoire ! ${player.name} entre dans le Sanctuaire avec les 4 fragments`,
+          icon: 'trophy',
           playerName: player.name,
           type: 'success',
           timestamp: Date.now(),
@@ -1460,10 +1452,10 @@ export class GameEngine {
         rewardsMap[loser.id] = -stolenCoins;
 
         duelSummary = stolenCardName
-          ? `⚔️ ${winner.name} terrasse ${loser.name} (${wScore} à ${lScore}) et lui vole la carte ${stolenCardName} (+${totalCoinGain} 🪙) !`
+          ? `${winner.name} gagne le duel et vole une carte à ${loser.name}`
           : stolenCoins > 0
-          ? `⚔️ ${winner.name} remporte le Duel 1v1 contre ${loser.name} (${wScore} à ${lScore}) et lui vole ${stolenCoins} 🪙 (+1 🪙 bonus) !`
-          : `⚔️ ${winner.name} remporte le Duel 1v1 contre ${loser.name} (${wScore} à ${lScore}) et gagne +${totalCoinGain} 🪙 !`;
+          ? `${winner.name} gagne le duel et vole ${stolenCoins} pièce${stolenCoins > 1 ? 's' : ''} à ${loser.name}`
+          : `${winner.name} gagne le duel contre ${loser.name}`;
       }
 
       return {
@@ -1747,7 +1739,7 @@ export class GameEngine {
         const target = updatedPlayers.find((p) => p.id === targetPlayerId);
         if (target) {
           target.cursedDice = true;
-          notificationText = `💣 ${player.name} maudit le dé de ${target.name} (limité à 1-3) !`;
+          notificationText = `${player.name} inflige le dé maudit à ${target.name}`;
           notificationType = 'danger';
         }
         break;
@@ -1757,7 +1749,7 @@ export class GameEngine {
         const target = updatedPlayers.find((p) => p.id === targetPlayerId);
         if (target) {
           target.isBlocked = true;
-          notificationText = `🌪️ Tornade de sable ! ${target.name} passera son prochain tour !`;
+          notificationText = `${player.name} bloque le prochain tour de ${target.name}`;
           notificationType = 'warning';
         }
         break;
@@ -1770,7 +1762,7 @@ export class GameEngine {
           placedByPlayerId: player.id,
           placedByPlayerName: player.name,
         });
-        notificationText = `🕷️ ${player.name} a posé un Piège Pièce sur la case ${player.position} !`;
+        notificationText = `${player.name} a posé un piège à pièces`;
         notificationType = 'warning';
         break;
       }
@@ -1782,7 +1774,7 @@ export class GameEngine {
           placedByPlayerId: player.id,
           placedByPlayerName: player.name,
         });
-        notificationText = `💣 ${player.name} a posé un Piège Dé Maudit sur la case ${player.position} !`;
+        notificationText = `${player.name} a posé un piège dé maudit`;
         notificationType = 'warning';
         break;
       }
@@ -1828,7 +1820,7 @@ export class GameEngine {
           randTarget.position = tempPos;
           player.lastDirectionPosition = null;
           randTarget.lastDirectionPosition = null;
-          notificationText = `🔄 Téléportation Aléatoire ! ${player.name} échange sa place avec ${randTarget.name} !`;
+          notificationText = `${player.name} échange sa place avec ${randTarget.name}`;
         }
         break;
       }
@@ -1841,7 +1833,7 @@ export class GameEngine {
           target.position = tempPos;
           player.lastDirectionPosition = null;
           target.lastDirectionPosition = null;
-          notificationText = `🎯 Téléportation Ciblée ! ${player.name} échange sa place avec ${target.name} !`;
+          notificationText = `${player.name} échange sa place avec ${target.name}`;
         }
         break;
       }
@@ -1865,10 +1857,10 @@ export class GameEngine {
             target.fragments = target.fragmentIds.length;
             player.fragmentIds.push(stolenId);
             player.fragments = player.fragmentIds.length;
-            notificationText = `🎁 [Dé : 6] Vol réussi ! ${player.name} dérobe le ${FRAGMENTS[stolenId]?.emoji} ${FRAGMENTS[stolenId]?.name} à ${target.name} !`;
+            notificationText = `${player.name} dérobe le ${FRAGMENTS[stolenId]?.name} à ${target.name}`;
             notificationType = 'success';
           } else {
-            notificationText = `🎁 [Dé : ${roll}] Échec du vol de fragment contre ${target.name} (il fallait faire 6) !`;
+            notificationText = `${player.name} rate le vol de fragment contre ${target.name}`;
             notificationType = 'warning';
           }
         }
@@ -1942,13 +1934,13 @@ export class GameEngine {
             pendingPlayerIds,
             results,
           };
-          notificationText = `🎲 BANQUO ! Tous les adversaires doivent lancer le dé et payer ${player.name} !`;
+          notificationText = `Banquo : ${player.name} réclame les pièces des adversaires`;
         } else {
           const totalStolen = Object.values(results).reduce(
             (acc, r) => acc + r.stolen,
             0
           );
-          notificationText = `🎲 BANQUO ! ${player.name} récolte ${totalStolen} 🪙 auprès de ses adversaires !`;
+          notificationText = `${player.name} récolte ${totalStolen} pièces auprès de ses adversaires`;
           notificationType = 'success';
         }
         break;
@@ -2028,9 +2020,9 @@ export class GameEngine {
           },
       notification: {
         text: allDone
-          ? `🎲 Banquo terminé ! ${collector.name} a empoché un total de ${totalCollected} 🪙 !`
-          : `🎲 Banquo : ${victim.name} a fait ${roll} et cède ${stolen} 🪙 à ${collector.name} !`,
-        icon: '🎲',
+          ? `Banquo terminé : ${collector.name} a récolté ${totalCollected} pièces`
+          : `${collector.name} prend ${stolen} pièce${stolen > 1 ? 's' : ''} à ${victim.name}`,
+        icon: 'coin',
         type: 'info',
         timestamp: Date.now(),
       },
@@ -2279,11 +2271,30 @@ export class GameEngine {
       }
     }
 
-    let notificationText = `Au tour de ${nextPlayer.name} ${nextPlayer.avatar} !`;
+    let turnNotification:
+      | {
+          text: string;
+          icon?: string;
+          playerName?: string;
+          type: 'info' | 'warning' | 'danger' | 'success';
+          timestamp: number;
+        }
+      | undefined = undefined;
+
     if (skippedPlayerName) {
-      notificationText = `🌪️ ${skippedPlayerName} est bloqué par la Tornade de sable et passe son tour ! C'est à ${nextPlayer.name} !`;
+      turnNotification = {
+        text: `${skippedPlayerName} passe son tour`,
+        playerName: skippedPlayerName,
+        type: 'warning',
+        timestamp: Date.now(),
+      };
     } else if (mageGiftCard) {
-      notificationText = `🪄 Mage du Hasard : ${nextPlayer.name} reçoit automatiquement la carte ${mageGiftCard.emoji} ${mageGiftCard.name} !`;
+      turnNotification = {
+        text: `${nextPlayer.name} reçoit la carte ${mageGiftCard.name}`,
+        playerName: nextPlayer.name,
+        type: 'info',
+        timestamp: Date.now(),
+      };
     }
 
     return {
@@ -2294,13 +2305,7 @@ export class GameEngine {
       players: updatedPlayers,
       pendingMovement: null,
       shopOpenForPlayerId: null,
-      notification: {
-        text: notificationText,
-        icon: skippedPlayerName ? '🌪️' : mageGiftCard ? '🪄' : '🎲',
-        playerName: nextPlayer.name,
-        type: skippedPlayerName ? 'warning' : 'info',
-        timestamp: Date.now(),
-      },
+      notification: turnNotification,
     };
   }
 

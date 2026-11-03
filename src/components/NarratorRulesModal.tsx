@@ -17,7 +17,7 @@ interface Step {
 
 const STEPS: Step[] = [
   {
-    title: 'Bien le bonjour, jeune aventurier !',
+    title: 'Bienvenue à El Fuego !',
     badge: '🎩 L’ACCUEIL DU GUIDE',
     dialogue:
       'Bien le bonjour, jeune aventurier ! 🎩✨\n\nJe suis votre humble serviteur et guide officiel d’El Fuego ! Avant de jeter vos premiers dés, laissez-moi vous enseigner les règles sacrées de notre univers.',
@@ -30,7 +30,7 @@ const STEPS: Step[] = [
       'Votre mission est de rassembler les 4 Fragments Élémentaires disséminés sur le plateau :',
     points: [
       '🔥 Fragment du Feu',
-      '💧 Fragment de l’Eau — Caché sur l’Île Secrète',
+      '💧 Fragment de l’Eau',
       '🌍 Fragment de la Terre',
       '💨 Fragment de l’Air',
     ],
@@ -155,15 +155,15 @@ export const NarratorRulesModal: React.FC<NarratorRulesModalProps> = ({
 
       {/* Voile transparent au-dessus de la carte du jeu */}
       <div
-        className="fixed inset-0 z-9999 flex flex-col items-center justify-end p-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-5 sm:pb-6 bg-black/45 backdrop-blur-[2px] overflow-hidden select-none"
+        className="fixed inset-0 z-[9999] flex flex-col items-center justify-end p-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-5 sm:pb-6 bg-black/45 backdrop-blur-[2px] overflow-hidden select-none"
         style={{ touchAction: 'none' }}
       >
-        {/* Bouton rapide "Passer l’intro" en haut à droite */}
-        <div className="absolute top-3 right-3 sm:top-5 sm:right-5 z-50">
+        {/* Bouton rapide "Passer l’intro" en haut à droite (positionné sous l'encoche / Dynamic Island / barre d'état) */}
+        <div className="absolute top-[max(1.25rem,calc(env(safe-area-inset-top)+0.85rem))] right-[max(1rem,env(safe-area-inset-right))] sm:top-6 sm:right-6 z-50">
           <button
             type="button"
             onClick={onClose}
-            className="px-3.5 py-1.5 rounded-2xl bg-black/85 hover:bg-black border-2 border-[#D4AF37] text-white hover:text-[#D4AF37] text-xs font-black shadow-2xl flex items-center gap-1.5 transition-all cursor-pointer active:scale-95"
+            className="px-4 py-2 rounded-2xl bg-black/90 hover:bg-black border-2 border-[#D4AF37] text-white hover:text-[#D4AF37] text-xs sm:text-sm font-black shadow-2xl flex items-center gap-2 transition-all cursor-pointer active:scale-95"
           >
             <span>Passer l’intro</span>
             <span className="text-sm">✕</span>
@@ -193,15 +193,25 @@ export const NarratorRulesModal: React.FC<NarratorRulesModalProps> = ({
             {/* Corps de la bulle de BD */}
             <div className="relative bg-[#FFFDF7] border-4 border-[#1F1D1A] rounded-3xl p-3.5 sm:p-5 shadow-[6px_6px_0px_#1F1D1A] text-[#1F1D1A] flex flex-col max-h-[44vh] sm:max-h-[48vh] overflow-hidden">
               
-              {/* En-tête : Badge + Numéro d'étape */}
+              {/* En-tête : Badge + Numéro d'étape + raccourci Passer sur mobile */}
               <div className="flex items-center justify-between gap-2 mb-1.5 pb-1.5 border-b-2 border-[#1F1D1A]/15 shrink-0">
                 <span className="px-2 py-0.5 rounded-md bg-[#D4AF37] border-2 border-[#1F1D1A] text-[#1F1D1A] font-black text-[10px] sm:text-xs uppercase tracking-wider truncate">
                   {step.badge}
                 </span>
 
-                <span className="px-2 py-0.5 rounded-full bg-[#1F1D1A] text-[#D4AF37] font-black text-[10px] sm:text-xs shrink-0">
-                  {currentStep + 1} / {STEPS.length}
-                </span>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <span className="px-2 py-0.5 rounded-full bg-[#1F1D1A] text-[#D4AF37] font-black text-[10px] sm:text-xs">
+                    {currentStep + 1} / {STEPS.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="sm:hidden px-2 py-0.5 rounded-md bg-[#1F1D1A]/10 hover:bg-[#1F1D1A]/20 text-[#1F1D1A] font-black text-[10px] cursor-pointer"
+                    title="Passer l’intro"
+                  >
+                    Passer ✕
+                  </button>
+                </div>
               </div>
 
               {/* Titre de l'étape */}

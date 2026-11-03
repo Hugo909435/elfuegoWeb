@@ -24,6 +24,7 @@ import { PocoDelMurteModal } from './PocoDelMurteModal';
 import { VictoryModal } from './VictoryModal';
 import { NarratorRulesModal } from './NarratorRulesModal';
 import { DiceNarratorAnnouncer } from './DiceNarratorAnnouncer';
+import { NarratorToast } from './NarratorToast';
 import narratorShopImg from '../assets/narrator-shop-cropped.png';
 import { MiniGameWheelRoulette } from './minigames/MiniGameWheelRoulette';
 import { MiniGameRulesBriefing } from './minigames/MiniGameRulesBriefing';
@@ -244,17 +245,8 @@ export const TvView: React.FC<TvViewProps> = ({
           </div>
         )}
 
-        {/* 🔔 BANDEAU D'ACTUALITÉ EN BAS DU PLATEAU TV */}
-        {gameState.notification && (
-          <div className="absolute bottom-4 left-4 right-16 z-30 pointer-events-none flex justify-center">
-            <div className="px-5 py-3 rounded-2xl bg-[#141311]/95 border-2 border-[#D4AF37] text-white text-sm font-extrabold shadow-2xl flex items-center gap-3 max-w-2xl">
-              <span className="text-2xl">
-                {gameState.notification.icon || '🔔'}
-              </span>
-              <span>{gameState.notification.text}</span>
-            </div>
-          </div>
-        )}
+        {/* 🔔 Annonceur Toast discret avec le petit Maître */}
+        <NarratorToast notification={gameState.notification} />
       </div>
 
       {/* ====================================================================

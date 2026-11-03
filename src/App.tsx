@@ -12,6 +12,7 @@ import { Lobby } from './components/Lobby';
 import { HomeScreen } from './components/HomeScreen';
 import { MiniGameModal } from './components/minigames/MiniGameModal';
 import { NarratorRulesModal } from './components/NarratorRulesModal';
+import { NarratorToast } from './components/NarratorToast';
 import { PlayerCardsModal } from './components/PlayerCardsModal';
 import { PocoDelMurteModal } from './components/PocoDelMurteModal';
 import { ShopModal } from './components/ShopModal';
@@ -342,12 +343,7 @@ export function App() {
       ...current,
       status: 'playing',
       currentTurnPlayerId: current.players[0].id,
-      notification: {
-        text: `🔥 La partie commence ! C'est au tour de ${current.players[0].name} !`,
-        icon: '🏁',
-        type: 'info',
-        timestamp: Date.now(),
-      },
+      notification: undefined,
     };
     updateAndBroadcast(updated);
     setActiveNarrator('rules');
@@ -1185,18 +1181,10 @@ export function App() {
           </div>
         </div>
 
-        {/* LIGNE 5 : Notification Toast d'action */}
-        {visibleNotification && (
-          <div className="mx-auto w-full max-w-sm px-3.5 py-2 rounded-2xl bg-black/90 border-2 border-[#D4AF37] text-white text-xs font-extrabold shadow-2xl flex items-center gap-2 animate-fade-in">
-            <span className="text-base shrink-0">
-              {visibleNotification.icon || '🔔'}
-            </span>
-            <span className="leading-snug line-clamp-2">
-              {visibleNotification.text}
-            </span>
-          </div>
-        )}
       </div>
+
+      {/* 🔔 Annonceur discret des interactions avec le petit Maître */}
+      <NarratorToast notification={visibleNotification} />
 
       {/* 4. BAS-GAUCHE : Le Dé de Plateau 3D Mobile */}
       <DiceRoller
